@@ -11231,6 +11231,8 @@
     updateDynamicLabels();
 
     tabBattleEl.classList.toggle('hidden', currentTab !== 'battle');
+    const _dockEl = document.getElementById('stickyBattleDock');
+    if (_dockEl) _dockEl.classList.toggle('hidden', currentTab !== 'battle');
     tabTrainEl.classList.toggle('hidden', currentTab !== 'team');
     document.getElementById('tabEggs').classList.toggle('hidden', currentTab !== 'team');
     tabShopEl.classList.toggle('hidden', currentTab !== 'gym');
