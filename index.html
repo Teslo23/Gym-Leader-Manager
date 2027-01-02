@@ -15346,8 +15346,12 @@ const GYM_EXTERIORS = {"tier0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQAB
     if (typeof renderHub === 'function') renderHub();
     updateUpkeepCushionNote();
     const extraMsg = brokeBoost > 0 ? ` (+Sanctuary Snack boost${hurtCleared > 0 ? `, ${hurtCleared} recovered faster` : ''}!)` : '';
-    const advNote = (advRes && Array.isArray(advRes.logs) && advRes.logs.length > 0)
-      ? ` · ${advRes.logs[0].replace(/<[^>]*>/g, '').slice(0, 70)}`
+    const firstAdvLog = (advRes && Array.isArray(advRes.logs) && advRes.logs.length > 0) ? advRes.logs[0] : null;
+    const firstAdvText = typeof firstAdvLog === 'string'
+      ? firstAdvLog
+      : (firstAdvLog && typeof firstAdvLog.text === 'string' ? firstAdvLog.text : '');
+    const advNote = firstAdvText
+      ? ` · ${firstAdvText.replace(/<[^>]*>/g, '').slice(0, 70)}`
       : '';
     const mQuotes = [
       '“Rest day logged in the planner! Tea’s poured, squad’s tucked in, and tomorrow’s fresh.”',
